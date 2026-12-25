@@ -8,15 +8,15 @@ export const coldmailer: ProjectContent = {
   "intro": "Sends cold emails from an IIT Bombay account, follows up twice if nobody replies, and tracks every contact in a Google Sheet.",
   "cover": {
     "type": "image",
-    "src": "/projects/coldmailer.svg",
-    "width": 1600,
-    "height": 900
+    "src": "/projects/covers/coldmailer.webp",
+    "width": 2400,
+    "height": 1350
   },
   "hero": {
     "type": "image",
-    "src": "/projects/coldmailer.svg",
-    "width": 1600,
-    "height": 900
+    "src": "/projects/covers/coldmailer.webp",
+    "width": 2400,
+    "height": 1350
   },
   "meta": {
     "role": "Developer",

@@ -17,7 +17,6 @@ const CAN_HOVER = typeof window !== "undefined" && window.matchMedia("(hover: ho
 interface ProjectCardProps {
   slug: string;
   title: string;
-  category: string;
   imageSrc: string;
   imageAlt: string;
   mediaType?: "image" | "video";
@@ -25,6 +24,8 @@ interface ProjectCardProps {
   width?: number;
   height?: number;
   isHighlighted?: boolean;
+  /** This card or its name in the index is being hovered / focused. */
+  isHovered?: boolean;
   /** Another card is being hovered / focused, so this one steps back. */
   isDimmed?: boolean;
   /** Above-the-fold card: load its image eagerly at high priority (it's the LCP element). */
@@ -35,19 +36,19 @@ interface ProjectCardProps {
 const ProjectCard = memo(function ProjectCard({
   slug,
   title,
-  category,
   imageSrc,
   imageAlt,
   mediaType = "image",
   width,
   height,
   isHighlighted = false,
+  isHovered = false,
   isDimmed = false,
   priority = false,
   onHover = () => {},
 }: ProjectCardProps) {
   const { openProject } = useProjectTransition();
-  const tiltRef = useTilt<HTMLElement>(3.5);
+  const tiltRef = useTilt<HTMLElement>(6.5);
 
   // Determine media type from file extension if not explicitly provided
   const isVideo = mediaType === "video" ||
@@ -102,9 +103,9 @@ const ProjectCard = memo(function ProjectCard({
     return () => ctx.revert();
   }, []);
 
-  // Grey at rest, colour on hover (or when centred, on touch).
+  // Grey at rest, colour on hover of the card or its index name (or when centred, on touch).
   const colorGraded =
-    !CAN_HOVER && centered ? "grayscale-0 saturate-100 brightness-100" : "grayscale saturate-50 brightness-90";
+    isHovered || (!CAN_HOVER && centered) ? "grayscale-0 saturate-100 brightness-100" : "grayscale saturate-50 brightness-90";
   const meta = projects.find((p) => p.slug === slug)!.meta;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -141,7 +142,7 @@ const ProjectCard = memo(function ProjectCard({
             <video
               ref={videoRef}
               src={imageSrc}
-              className={`h-full w-full object-contain transition-[filter,transform] duration-400 ease-out group-hover/card:scale-[1.02] group-hover/card:grayscale-0 group-hover/card:saturate-100 group-hover/card:brightness-100 ${colorGraded}`}
+              className={`h-full w-full object-contain transition-[filter,transform] duration-400 ease-out ${isHovered ? "scale-[1.02]" : ""} group-hover/card:scale-[1.02] group-hover/card:grayscale-0 group-hover/card:saturate-100 group-hover/card:brightness-100 ${colorGraded}`}
               autoPlay
               loop
               muted
@@ -156,7 +157,7 @@ const ProjectCard = memo(function ProjectCard({
               decoding="async"
               width={width}
               height={height}
-              className={`h-full w-full object-contain transition-[filter,transform] duration-400 ease-out group-hover/card:scale-[1.02] group-hover/card:grayscale-0 group-hover/card:saturate-100 group-hover/card:brightness-100 ${colorGraded}`}
+              className={`h-full w-full object-contain transition-[filter,transform] duration-400 ease-out ${isHovered ? "scale-[1.02]" : ""} group-hover/card:scale-[1.02] group-hover/card:grayscale-0 group-hover/card:saturate-100 group-hover/card:brightness-100 ${colorGraded}`}
             />
           )}
         </div>
@@ -166,7 +167,6 @@ const ProjectCard = memo(function ProjectCard({
           <div className="font-sfmono text-base font-semibold uppercase text-ink-primary">{title}</div>
           <span className="shrink-0 font-sfmono text-xs tabular-nums text-ink-muted">{meta.timeline}</span>
         </div>
-        <div className="mt-[2px] font-sfmono text-xs text-ink-muted">{category}</div>
         <div className="mt-1 font-sfmono text-xs uppercase tracking-[0.08em] text-ink-faint">{meta.stack.slice(0, 3).join(" / ")}</div>
       </div>
     </Link>
@@ -189,13 +189,13 @@ const ProjectsGrid: React.FC<ProjectsGridProps> = ({ highlightedSlug = null, hov
           slug={project.slug}
           priority={i < 2}
           title={project.title}
-          category={project.category}
           imageSrc={project.cover.src}
           imageAlt={project.description}
           mediaType={project.cover.type}
           width={project.cover.width}
           height={project.cover.height}
           isHighlighted={highlightedSlug === project.slug}
+          isHovered={hoveredSlug === project.slug}
           isDimmed={!!hoveredSlug && hoveredSlug !== project.slug}
           onHover={onHoverProject}
         />

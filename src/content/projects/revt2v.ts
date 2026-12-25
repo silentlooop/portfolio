@@ -8,15 +8,15 @@ export const revt2v: ProjectContent = {
   "intro": "Can a frozen text-to-video diffusion model generate the same scene running backwards in time? A study of where the arrow of time lives in the model, and how to distill it into a small LoRA student.",
   "cover": {
     "type": "image",
-    "src": "/projects/revt2v.png",
-    "width": 1648,
-    "height": 979
+    "src": "/projects/covers/revt2v.webp",
+    "width": 2400,
+    "height": 1350
   },
   "hero": {
     "type": "image",
-    "src": "/projects/revt2v.png",
-    "width": 1648,
-    "height": 979
+    "src": "/projects/covers/revt2v.webp",
+    "width": 2400,
+    "height": 1350
   },
   "meta": {
     "role": "Researcher",
@@ -63,7 +63,7 @@ export const revt2v: ProjectContent = {
     },
     {
       "heading": "Status",
-      "body": "The first full training run of the conv LoRA student showed a flat loss, so distillation is not yet a demonstrated success.",
+      "body": "Conv mirror, a training-free flip of the temporal convolution kernels, beat all other methods.",
       "layout": "full",
       "media": []
     }

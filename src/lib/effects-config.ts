@@ -8,7 +8,6 @@ export const EFFECTS = {
   imageParallax: true,
   projectTransitions: true,
   cardTilt: true,
-  cursorPreview: true,
   keyboardNav: true,
 } as const;
 

@@ -8,15 +8,15 @@ export const btsp: ProjectContent = {
   "intro": "Deep learning-based semantic segmentation of brain MRI images for accurate tumor localization and delineation.",
   "cover": {
     "type": "image",
-    "src": "/btsp.webp",
-    "width": 1920,
-    "height": 1080
+    "src": "/projects/btsp-cover.webp",
+    "width": 1344,
+    "height": 756
   },
   "hero": {
     "type": "image",
-    "src": "/btsp.webp",
-    "width": 1920,
-    "height": 1080
+    "src": "/projects/btsp-hero.webp",
+    "width": 1493,
+    "height": 640
   },
   "meta": {
     "role": "ML Engineer",

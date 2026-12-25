@@ -8,15 +8,15 @@ export const payflow: ProjectContent = {
   "intro": "Lets users query transaction data in plain English and get back SQL-backed answers with confidence scores.",
   "cover": {
     "type": "image",
-    "src": "/projects/payflow.svg",
-    "width": 1600,
-    "height": 900
+    "src": "/projects/covers/payflow.webp",
+    "width": 2400,
+    "height": 1350
   },
   "hero": {
     "type": "image",
-    "src": "/projects/payflow.svg",
-    "width": 1600,
-    "height": 900
+    "src": "/projects/covers/payflow.webp",
+    "width": 2400,
+    "height": 1350
   },
   "meta": {
     "role": "Developer",

@@ -8,15 +8,15 @@ export const algologs: ProjectContent = {
   "intro": "Java-based web platform that benchmarks Java code, auto-classifies time complexity and visualizes performance.",
   "cover": {
     "type": "image",
-    "src": "/projects/algologs.svg",
-    "width": 1600,
-    "height": 900
+    "src": "/projects/covers/algologs.webp",
+    "width": 2400,
+    "height": 1350
   },
   "hero": {
     "type": "image",
-    "src": "/projects/algologs.svg",
-    "width": 1600,
-    "height": 900
+    "src": "/projects/covers/algologs-hero.webp",
+    "width": 2520,
+    "height": 1080
   },
   "meta": {
     "role": "Full-stack Developer",
