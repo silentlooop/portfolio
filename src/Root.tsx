@@ -39,16 +39,6 @@ export default function Root() {
     return () => clearTimeout(id);
   }, []);
 
-  // Easter egg: the tab title calls you back when you switch away.
-  useEffect(() => {
-    const originalTitle = document.title;
-    const onVisibilityChange = () => {
-      document.title = document.hidden ? "zsh: suspended — fg to resume" : originalTitle;
-    };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
-  }, []);
-
   return (
     <BrowserRouter>
       <ProjectTransitionProvider>
