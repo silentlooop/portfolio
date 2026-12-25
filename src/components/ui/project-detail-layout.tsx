@@ -331,7 +331,11 @@ export function ProjectDetailLayout({ project }: { project: ProjectContent }) {
               <div
                 className="h-14 w-20 shrink-0 overflow-hidden rounded-sm border border-edge bg-surface-raised p-2 transition-[width,height,border-color] duration-400 ease-out group-hover:h-20 group-hover:w-32 group-hover:border-edge-hover"
               >
-                <img src={nextProject.hero.src} alt="" className="h-full w-full object-contain grayscale transition-[filter] duration-400 group-hover:grayscale-0" />
+                {nextProject.hero.type === "video" ? (
+                  <video src={nextProject.hero.src} muted playsInline className="h-full w-full object-contain grayscale transition-[filter] duration-400 group-hover:grayscale-0" />
+                ) : (
+                  <img src={nextProject.hero.src} alt="" className="h-full w-full object-contain grayscale transition-[filter] duration-400 group-hover:grayscale-0" />
+                )}
               </div>
               <TerminalHint text="$ next one-more" placement="below-start" />
             </Link>
