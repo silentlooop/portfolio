@@ -14,9 +14,9 @@ export const payflow: ProjectContent = {
   },
   "hero": {
     "type": "image",
-    "src": "/projects/covers/payflow.webp",
-    "width": 2400,
-    "height": 1350
+    "src": "/projects/covers/payflow-hero.webp",
+    "width": 2520,
+    "height": 1080
   },
   "meta": {
     "role": "Developer",

@@ -196,7 +196,7 @@ export function ProjectDetailLayout({ project }: { project: ProjectContent }) {
   const entrance = revealed ? "visible" : "hidden";
   // These heroes fill the hero box edge to edge, without the slide that would expose a gap.
   // Videos keep the whole frame: white sides and feathered edges continue the InstiGPT recording's background.
-  const fillHero = ["instigpt", "rizzume", "algologs", "coldmailer", "revt2v", "btsp"].includes(project.slug);
+  const fillHero = ["instigpt", "rizzume", "algologs", "coldmailer", "revt2v", "payflow", "btsp"].includes(project.slug);
 
   return (
     <div data-project-page={project.slug} className="min-h-screen bg-[#111111] text-ink-primary font-sfmono selection:bg-white/20">
