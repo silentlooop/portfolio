@@ -62,5 +62,5 @@ export const btsp: ProjectContent = {
       "media": []
     }
   ],
-  "nextProject": "instigpt"
+  "nextProject": "revt2v"
 };

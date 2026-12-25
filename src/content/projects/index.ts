@@ -10,4 +10,4 @@ import { btsp } from "./btsp";
 export type { ProjectContent, ProjectSection, MediaItem, ProjectLink } from "./types";
 
 // Array order is the display order: industry and research work first.
-export const projects = [instigpt, revt2v, rizzume, algologs, coldmailer, payflow, multiway, btsp];
+export const projects = [revt2v, instigpt, rizzume, algologs, coldmailer, payflow, multiway, btsp];

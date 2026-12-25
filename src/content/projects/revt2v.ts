@@ -72,5 +72,5 @@ export const revt2v: ProjectContent = {
       "media": []
     }
   ],
-  "nextProject": "rizzume"
+  "nextProject": "instigpt"
 };
