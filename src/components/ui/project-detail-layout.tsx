@@ -194,6 +194,9 @@ export function ProjectDetailLayout({ project }: { project: ProjectContent }) {
   }, [closeToHome]);
 
   const entrance = revealed ? "visible" : "hidden";
+  // These heroes fill the hero box edge to edge, without the slide that would expose a gap.
+  // Videos keep the whole frame: white sides and feathered edges continue the InstiGPT recording's background.
+  const fillHero = ["instigpt", "rizzume", "algologs", "coldmailer", "revt2v", "btsp"].includes(project.slug);
 
   return (
     <div data-project-page={project.slug} className="min-h-screen bg-[#111111] text-ink-primary font-sfmono selection:bg-white/20">
@@ -205,7 +208,7 @@ export function ProjectDetailLayout({ project }: { project: ProjectContent }) {
           style={{ scale: heroScale }}
           className="relative mt-6 aspect-[21/9] w-full origin-top overflow-hidden rounded-none border border-edge bg-surface-raised"
         >
-          <motion.div style={{ y: heroMediaY }} className="flex h-full w-full items-center justify-center p-6">
+          <motion.div style={{ y: fillHero ? 0 : heroMediaY }} className={`flex h-full w-full items-center justify-center ${fillHero ? (project.hero.type === "video" ? "bg-white" : "") : "p-6"}`}>
             {project.hero.type === "video" ? (
               <video
                 src={project.hero.src}
@@ -214,10 +217,10 @@ export function ProjectDetailLayout({ project }: { project: ProjectContent }) {
                 loop
                 muted
                 playsInline
-                className="max-h-full max-w-full object-contain"
+                className={fillHero ? "h-full [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]" : "max-h-full max-w-full object-contain"}
               />
             ) : (
-              <img src={project.hero.src} alt={project.title} className="max-h-full max-w-full object-contain" />
+              <img src={project.hero.src} alt={project.title} className={fillHero ? "h-full w-full object-cover" : "max-h-full max-w-full object-contain"} />
             )}
           </motion.div>
         </motion.div>
@@ -331,7 +334,11 @@ export function ProjectDetailLayout({ project }: { project: ProjectContent }) {
               <div
                 className="h-14 w-20 shrink-0 overflow-hidden rounded-sm border border-edge bg-surface-raised p-2 transition-[width,height,border-color] duration-400 ease-out group-hover:h-20 group-hover:w-32 group-hover:border-edge-hover"
               >
-                <img src={nextProject.hero.src} alt="" className="h-full w-full object-contain grayscale transition-[filter] duration-400 group-hover:grayscale-0" />
+                {nextProject.hero.type === "video" ? (
+                  <video src={nextProject.hero.src} muted playsInline className="h-full w-full object-contain grayscale transition-[filter] duration-400 group-hover:grayscale-0" />
+                ) : (
+                  <img src={nextProject.hero.src} alt="" className="h-full w-full object-contain grayscale transition-[filter] duration-400 group-hover:grayscale-0" />
+                )}
               </div>
               <TerminalHint text="$ next one-more" placement="below-start" />
             </Link>

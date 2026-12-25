@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import { EFFECTS } from "./effects-config";
 
-const PERSPECTIVE = "perspective(1000px)";
+// Scale while hovered, so the card lifts towards the pointer as it tilts.
+const HOVER_SCALE = 1.015;
+const PERSPECTIVE = "perspective(900px)";
 
 /**
- * Pointer-driven 3D tilt with a small press-in. Writes `transform` straight onto the element (no CSS variables, so no
+ * Pointer-driven 3D tilt with a hover lift and press-in. Writes `transform` straight onto the element (no CSS variables, so no
  * style invalidation of the subtree) and only holds a compositor layer (`will-change`) while it is actually moving.
  * Desktop pointers only; no-op under reduced motion.
  */
@@ -50,6 +52,7 @@ export function useTilt<T extends HTMLElement>(maxDeg = 4) {
     const onEnter = () => {
       rect = el.getBoundingClientRect();
       active = true;
+      target.s = HOVER_SCALE;
       kick();
     };
     const onMove = (e: PointerEvent) => {
@@ -71,7 +74,7 @@ export function useTilt<T extends HTMLElement>(maxDeg = 4) {
       kick();
     };
     const onUp = () => {
-      target.s = 1;
+      target.s = HOVER_SCALE;
       kick();
     };
     const onScroll = () => {

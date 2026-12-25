@@ -8,7 +8,6 @@ const Shaped = lazy(loadShaped);
 const NotFound = lazy(() => import("./pages/not-found"));
 import { CommandTerminal } from "./components/ui/command-terminal";
 import { FilmGrain } from "./components/ui/film-grain";
-import { Timecode } from "./components/ui/timecode";
 import { CustomCursor } from "./components/ui/custom-cursor";
 import { Footer } from "./components/ui/footer";
 import { ProjectTransitionProvider } from "./lib/project-transition";
@@ -54,7 +53,6 @@ export default function Root() {
     <BrowserRouter>
       <ProjectTransitionProvider>
         <FilmGrain />
-        <Timecode />
         <CustomCursor />
         <div className="cursor-default top-5">
           <main

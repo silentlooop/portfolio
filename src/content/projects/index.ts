@@ -1,9 +1,12 @@
-import { btsp } from "./btsp";
-import { probabilisticGraphicModel } from "./probabilistic-graphic-model";
 import { instigpt } from "./instigpt";
-import { wids25 } from "./wids-25";
-import { karyogram } from "./karyogram";
+import { revt2v } from "./revt2v";
+import { rizzume } from "./rizzume";
+import { algologs } from "./algologs";
+import { coldmailer } from "./coldmailer";
+import { payflow } from "./payflow";
+import { btsp } from "./btsp";
 
 export type { ProjectContent, ProjectSection, MediaItem, ProjectLink } from "./types";
 
-export const projects = [btsp, probabilisticGraphicModel, instigpt, wids25, karyogram];
+// Array order is the display order: industry and research work first.
+export const projects = [instigpt, revt2v, rizzume, algologs, coldmailer, payflow, btsp];

@@ -21,20 +21,44 @@ import { useProjectTransition } from "../lib/project-transition";
 function TerminalExperience() {
     const experiences = [
         {
+            company: "IDeaS Revenue Solutions",
+            period: "Summer 2027",
+            role: "SDE Intern",
+            points: ["Incoming summer'27 intern."],
+        },
+        {
+            company: "MapIoT.ai",
+            period: "Dec 2026 – Present",
+            role: "Product Development Intern",
+            points: [
+                "Part of a 10-person team building an AI marketing analytics platform that unifies Meta, Google, TikTok and DSP ad data for US agencies.",
+                "Own the analytics dashboards in Preset on Snowflake, with row level security so each agency sees only its own data.",
+                "Built the GitHub Actions CI/CD pipeline across dev, staging and production, so only tested, reviewed code ships.",
+                "Setting up Playwright, pytest and dbt tests for product and data quality, and will onboard the first partner agencies.",
+            ],
+        },
+        {
             company: "AICommunity IITB",
-            period: "2025 – 2026",
+            period: "Jun 2025 – Aug 2026",
             role: "Junior Developer",
             points: [
-                "Working with a small team of 8 members to build AI products for insti and freelance projects.",
-                "Focusing on NLP pipelines and generative models.",
+                "Building AI products in a team of 8.",
+                "Built InstiGPT, a campus AI assistant with 2,000+ active users.",
+                "Delivered sub-100ms time to first byte with a serverless RAG pipeline.",
+                "Built Rizzume, which parses and scores resumes: 500+ processed, 92% retrieval accuracy.",
             ],
         },
         {
             company: "Techfest",
-            period: "2025 – 2026",
+            period: "Apr 2025 – Dec 2025",
             role: "Graphic Designer",
             points: [
-                "Supported the design team with social media graphics, print materials, and visual identity systems for Asia's largest Science and Technology festival.",
+                "Part of the design team at Techfest, creating posts, carousels and stories that reached 150K followers.",
+                "Designed a standout post that reached 14.4K likes, my most popular work there.",
+            ],
+            posters: [
+                { src: "/posters/techfest-iphone.webp", alt: "Techfest poster marking the 2007 launch of the first iPhone" },
+                { src: "/posters/techfest-rohit.webp", alt: "Techfest tribute poster to cricketer Rohit Sharma" },
             ],
         },
     ];
@@ -78,7 +102,7 @@ function TerminalExperience() {
                 transition={{ duration: 0.25, ease: "easeOut" }}
                 className="min-h-[200px] max-w-[68ch]"
             >
-                <p className="text-xs uppercase tracking-[0.08em] text-ink-faint">{current.period}</p>
+                {current.period && <p className="text-xs uppercase tracking-[0.08em] text-ink-faint">{current.period}</p>}
                 <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
                     {current.role} <span className="text-ink-muted">@</span>{" "}
                     <span className="text-[#fde047]">{current.company}</span>
@@ -91,6 +115,15 @@ function TerminalExperience() {
                         </li>
                     ))}
                 </ul>
+                {current.posters && (
+                    <div className="mt-6 grid max-w-md grid-cols-2 gap-3">
+                        {current.posters.map((poster) => (
+                            <a key={poster.src} href={poster.src} target="_blank" rel="noreferrer" className="overflow-hidden rounded-sm border border-edge transition-colors hover:border-edge-hover">
+                                <img src={poster.src} alt={poster.alt} width={1600} height={2000} loading="lazy" className="h-auto w-full" />
+                            </a>
+                        ))}
+                    </div>
+                )}
             </motion.div>
         </div>
     );
