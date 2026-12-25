@@ -8,13 +8,13 @@ export const revt2v: ProjectContent = {
   "intro": "Can a frozen text-to-video diffusion model generate the same scene running backwards in time? A study of where the arrow of time lives in the model, and how to distill it into a small LoRA student.",
   "cover": {
     "type": "image",
-    "src": "/projects/covers/revt2v.webp",
+    "src": "/projects/revt2v/cover.webp",
     "width": 2400,
     "height": 1350
   },
   "hero": {
     "type": "image",
-    "src": "/projects/covers/revt2v.webp",
+    "src": "/projects/revt2v/cover.webp",
     "width": 2400,
     "height": 1350
   },
@@ -40,12 +40,16 @@ export const revt2v: ProjectContent = {
   },
   "metrics": [
     {
-      "value": "416",
-      "label": "training clips"
+      "value": "0.951",
+      "label": "conv mirror flow cosine"
     },
     {
-      "value": "147",
-      "label": "prompts"
+      "value": "93.6",
+      "label": "conv mirror FVD"
+    },
+    {
+      "value": "27.5",
+      "label": "conv mirror CLIP"
     }
   ],
   "sections": [
