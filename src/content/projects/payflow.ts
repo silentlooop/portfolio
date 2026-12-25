@@ -67,5 +67,5 @@ export const payflow: ProjectContent = {
       "media": []
     }
   ],
-  "nextProject": "btsp"
+  "nextProject": "multiway"
 };

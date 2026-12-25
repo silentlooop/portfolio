@@ -68,5 +68,5 @@ export const instigpt: ProjectContent = {
       "media": []
     }
   ],
-  "nextProject": "revt2v"
+  "nextProject": "rizzume"
 };
