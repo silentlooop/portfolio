@@ -71,7 +71,7 @@ module.exports = {
       },
       fontFamily: {
         hand: ['Caveat', '"Bradley Hand"', 'cursive'],
-        sfmono: ["SF Mono", "SFMono-Regular", "Geist Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", 'monospace'],
+        sfmono: ["SF Mono", "SFMono-Regular", "ui-monospace", "Geist Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", 'monospace'],
         helvetica: ['Helvetica', 'Arial', 'sans-serif'],
         sfpro: ['"SF Pro Display"', '"SF Pro Text"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
         spacegrotesk: ['"Space Grotesk"', 'Inter', 'system-ui', 'Arial', 'sans-serif'],
