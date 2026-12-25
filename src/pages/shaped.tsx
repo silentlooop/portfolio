@@ -230,7 +230,7 @@ export default function Shaped() {
                                     "Black Clover", "Hyouka", "Frieren", "Tokyo Ghoul", "Naruto",
                                     "One Piece", "Bleach", "Demon Slayer", "Bungo Stray Dogs", "AOT",
                                 ].map((name, i) => (
-                                    <li key={name} className="text-ink-primary">
+                                    <li key={name} className="uppercase text-ink-primary">
                                         <span className="text-ink-muted">{String(i + 1).padStart(2, "0")}</span> {name}
                                     </li>
                                 ))}
@@ -243,7 +243,7 @@ export default function Shaped() {
                                     "The Light of Firefly Forest", "Your Name", "Suzume", "A Silent Voice",
                                     "5cm Per Second", "Garden of Words", "Naruto Movies", "Spy Family: Code White",
                                 ].map((name, i) => (
-                                    <li key={name} className="text-ink-primary">
+                                    <li key={name} className="uppercase text-ink-primary">
                                         <span className="text-ink-muted">{String(i + 1).padStart(2, "0")}</span> {name}
                                     </li>
                                 ))}
