@@ -40,12 +40,16 @@ export const revt2v: ProjectContent = {
   },
   "metrics": [
     {
-      "value": "416",
-      "label": "training clips"
+      "value": "0.951",
+      "label": "conv mirror flow cosine"
     },
     {
-      "value": "147",
-      "label": "prompts"
+      "value": "93.6",
+      "label": "conv mirror FVD"
+    },
+    {
+      "value": "27.5",
+      "label": "conv mirror CLIP"
     }
   ],
   "sections": [
