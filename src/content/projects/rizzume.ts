@@ -8,13 +8,13 @@ export const rizzume: ProjectContent = {
   "intro": "Automated resume parsing tool that extracts structured data and screens candidates for open job roles.",
   "cover": {
     "type": "image",
-    "src": "/projects/covers/rizzume.webp",
+    "src": "/projects/rizzume/cover.webp",
     "width": 2400,
     "height": 1350
   },
   "hero": {
     "type": "image",
-    "src": "/projects/covers/rizzume-hero.webp",
+    "src": "/projects/rizzume/hero.webp",
     "width": 2520,
     "height": 1080
   },

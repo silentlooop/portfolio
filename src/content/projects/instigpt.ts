@@ -8,11 +8,11 @@ export const instigpt: ProjectContent = {
   "intro": "Edge-native hybrid RAG and Knowledge Graph retrieval platform for intelligent campus information retrieval.",
   "cover": {
     "type": "video",
-    "src": "/instigpt.mp4"
+    "src": "/projects/instigpt/demo.mp4"
   },
   "hero": {
     "type": "video",
-    "src": "/instigpt.mp4"
+    "src": "/projects/instigpt/demo.mp4"
   },
   "meta": {
     "role": "NLP Engineer",
